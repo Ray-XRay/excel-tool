@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import { useCallback, useState, type DragEvent, type ChangeEvent, type MouseEvent, type FC } from 'react';
 import { UploadCloud, FileSpreadsheet, X } from 'lucide-react';
 
 interface DropzoneProps {
@@ -6,11 +6,11 @@ interface DropzoneProps {
   disabled?: boolean;
 }
 
-const Dropzone: React.FC<DropzoneProps> = ({ onFileSelected, disabled }) => {
+const Dropzone: FC<DropzoneProps> = ({ onFileSelected, disabled }) => {
   const [dragActive, setDragActive] = useState(false);
   const [selectedFileName, setSelectedFileName] = useState<string | null>(null);
 
-  const handleDrag = useCallback((e: React.DragEvent) => {
+  const handleDrag = useCallback((e: DragEvent) => {
     e.preventDefault();
     e.stopPropagation();
     if (e.type === 'dragenter' || e.type === 'dragover') {
@@ -20,7 +20,7 @@ const Dropzone: React.FC<DropzoneProps> = ({ onFileSelected, disabled }) => {
     }
   }, []);
 
-  const handleDrop = useCallback((e: React.DragEvent) => {
+  const handleDrop = useCallback((e: DragEvent) => {
     e.preventDefault();
     e.stopPropagation();
     setDragActive(false);
@@ -37,7 +37,7 @@ const Dropzone: React.FC<DropzoneProps> = ({ onFileSelected, disabled }) => {
     }
   }, [onFileSelected, disabled]);
 
-  const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
     e.preventDefault();
     if (disabled) return;
     if (e.target.files && e.target.files[0]) {
@@ -47,7 +47,7 @@ const Dropzone: React.FC<DropzoneProps> = ({ onFileSelected, disabled }) => {
     }
   }, [onFileSelected, disabled]);
 
-  const clearFile = (e: React.MouseEvent) => {
+  const clearFile = (e: MouseEvent) => {
     e.stopPropagation();
     setSelectedFileName(null);
     // Reset the input value by finding the input element if needed, 

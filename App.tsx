@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Dropzone from './components/Dropzone';
 import { processExcelFile } from './services/excelService';
 import { ProcessingStatus } from './types';
