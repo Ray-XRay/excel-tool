@@ -1,0 +1,5 @@
+{
+  "name": "Excel Financial Formatter",
+  "description": "A web-based tool to automatically process financial Excel sheets. It extracts amounts, calculates totals in specific columns, and applies color-coded rich text formatting to financial keywords.",
+  "requestFramePermissions": []
+}
