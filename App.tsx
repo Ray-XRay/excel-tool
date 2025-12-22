@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import Dropzone from './components/Dropzone';
 import { processExcelFile } from './services/excelService';
 import { ProcessingStatus } from './types';
@@ -142,6 +143,9 @@ function App() {
            <span>v1.0.0</span>
         </div>
       </div>
+      
+      {/* Vercel Speed Insights */}
+      <SpeedInsights />
     </div>
   );
 }
